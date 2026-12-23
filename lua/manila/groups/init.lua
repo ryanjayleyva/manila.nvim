@@ -12,6 +12,7 @@ local modules = {
 	'plugins.dap',
 	'plugins.neotest',
 	'plugins.mason',
+	'plugins.kulala',
 }
 
 ---@param colors manila.Colors
