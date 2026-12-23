@@ -7,6 +7,7 @@ local modules = {
 	'syntax',
 	'plugins.gitsigns',
 	'plugins.cmp',
+	'plugins.telescope',
 }
 
 ---@param colors manila.Colors
