@@ -14,6 +14,7 @@ local generators = {
 	'wezterm',
 	'tmux',
 	'git',
+	'delta',
 }
 
 ---Every generated file, as { [path relative to the repo root] = content }
