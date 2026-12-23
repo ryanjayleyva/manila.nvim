@@ -4,6 +4,7 @@ local M = {}
 -- Modules are required lazily, one name per file in lua/manila/groups/
 local modules = {
 	'editor',
+	'syntax',
 }
 
 ---@param colors manila.Colors
