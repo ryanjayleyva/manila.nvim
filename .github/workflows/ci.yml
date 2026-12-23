@@ -51,3 +51,13 @@ jobs:
           neovim: true
           version: ${{ matrix.neovim }}
       - run: make test
+
+  extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+      - run: make extras-check
