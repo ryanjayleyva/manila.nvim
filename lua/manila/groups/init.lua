@@ -13,6 +13,7 @@ local modules = {
 	'plugins.neotest',
 	'plugins.mason',
 	'plugins.kulala',
+	'plugins.dadbod',
 }
 
 ---@param colors manila.Colors
