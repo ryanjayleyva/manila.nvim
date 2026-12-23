@@ -10,6 +10,7 @@ local modules = {
 	'plugins.telescope',
 	'plugins.treesitter-context',
 	'plugins.dap',
+	'plugins.neotest',
 }
 
 ---@param colors manila.Colors
