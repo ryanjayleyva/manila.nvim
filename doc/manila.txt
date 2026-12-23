@@ -1,0 +1,210 @@
+*manila.txt*  A warm dark colorscheme for Neovim
+
+==============================================================================
+CONTENTS                                                     *manila-contents*
+
+  1. Introduction ............................................ |manila|
+  2. Installation ............................................ |manila-install|
+  3. Usage ................................................... |manila-usage|
+  4. Options ................................................. |manila-options|
+  5. Hooks ................................................... |manila-hooks|
+  6. Colors .................................................. |manila-colors|
+  7. Plugin groups ........................................... |manila-groups|
+  8. Extras .................................................. |manila-extras|
+  9. Health check ............................................ |manila-health|
+
+==============================================================================
+1. INTRODUCTION                                                       *manila*
+
+manila.nvim is a dark colorscheme with a warm palette: Soft Black, Urban
+Tropical, Humid Manila Nights. It sets 'termguicolors', sets 'background' to
+"dark", and defines editor, syntax and plugin highlight groups plus the 16
+terminal colors. Matching themes for other tools are listed in
+|manila-extras|.
+
+Requires Neovim 0.10 or newer. On older versions |manila-load| warns and
+does nothing.
+
+==============================================================================
+2. INSTALLATION                                               *manila-install*
+
+lazy.nvim: >lua
+    {
+      'ryanjayleyva/manila.nvim',
+      lazy = false,
+      priority = 1000,
+      opts = { transparent = false },
+      config = function(_, opts)
+        require('manila').setup(opts)
+        vim.cmd.colorscheme('manila')
+      end,
+    }
+<
+Any plugin manager works, as the colorscheme is found on the 'runtimepath'.
+Everything is loaded lazily: nothing is required until the colorscheme is
+applied.
+
+==============================================================================
+3. USAGE                                                        *manila-usage*
+
+Apply the colorscheme: >vim
+    :colorscheme manila
+<
+Options given to |manila.setup()| are kept, so a bare `:colorscheme manila`
+honors them. Calling `setup()` before the colorscheme is applied is optional.
+
+                                                              *manila.setup()*
+require('manila').setup([{options}])
+    Merge {options} into the current options and validate them (see
+    |manila-options|). Invalid options raise an error. When manila is already
+    the active colorscheme it is reloaded so the new options take effect.
+
+                                                               *manila-load*
+require('manila').load()
+    Apply the colorscheme. This is what `:colorscheme manila` calls. It
+    clears existing highlights, sets 'background' and 'termguicolors', sets
+    |g:colors_name| to "manila", defines every highlight group and sets
+    `g:terminal_color_0` to `g:terminal_color_15`.
+
+==============================================================================
+4. OPTIONS                                                    *manila-options*
+
+Defaults: >lua
+    require('manila').setup({
+      transparent = false,
+      on_colors = function(colors) end,
+      on_highlights = function(groups, colors) end,
+    })
+<
+                                                       *manila-transparent*
+transparent ~
+    Type: boolean, default `false`.
+    Use the terminal background instead of painting the editor background.
+    Normal and EndOfBuffer use NONE. Other groups, including floating
+    windows and the treesitter-context window, keep their backgrounds.
+
+                                                         *manila-on_colors*
+on_colors ~
+    Type: function, default does nothing. See |manila-hooks|.
+
+                                                    *manila-on_highlights*
+on_highlights ~
+    Type: function, default does nothing. See |manila-hooks|.
+
+==============================================================================
+5. HOOKS                                                        *manila-hooks*
+
+Both hooks change their argument in place. Return values are ignored. Neither
+hook can alter the colors shipped with manila: `on_colors` receives a copy.
+
+on_colors({colors})                                      *manila-on_colors()*
+    Called first, before any group is built. Change fields of {colors} to
+    retint the palette. Every group derived from a field follows the change,
+    and so do the terminal colors. Example: >lua
+    require('manila').setup({
+      on_colors = function(colors)
+        colors.background = '#141312'
+        colors.border = colors.faded_ash
+      end,
+    })
+<
+on_highlights({groups}, {colors})                   *manila-on_highlights()*
+    Called last, after every group is built. {groups} maps a group name to a
+    |nvim_set_hl()| definition table. Add, replace or delete entries.
+    {colors} has the values after `on_colors` ran. Example: >lua
+    require('manila').setup({
+      on_highlights = function(groups, colors)
+        groups.Comment = { fg = colors.foreground_muted, italic = true }
+        groups.CursorLine = { bg = colors.background_selection }
+        groups.TelescopeBorder = { link = 'FloatBorder' }
+        groups.Todo = nil
+      end,
+    })
+<
+==============================================================================
+6. COLORS                                                      *manila-colors*
+
+The {colors} table passed to the hooks has these fields, all `#rrggbb`
+strings.
+
+Named colors ~
+    soft_black, jeepney_cream, warm_black, dusty_mauve, faded_ash, urban_dust,
+    dusty_sky, sunset_coral, dried_palm, warm_concrete, amber_glow, rainwater,
+    heat_red, magenta, bright_red, bright_green, bright_yellow, bright_blue,
+    bright_magenta, bright_cyan
+
+Editor roles ~
+    background             main editor background
+    background_panel       statusline and sidebars
+    background_popup       floating windows and menus
+    background_subtle      subtle highlights
+    background_cursorline  the cursor line
+    background_selection   visual selection and selected menu item
+    foreground             main text
+    foreground_soft        variables and inlay hints
+    foreground_muted       comments and inactive text
+    line_nr                line numbers
+    border                 floating window borders
+    separator              window separators
+
+Diagnostics and diffs ~
+    error, warning, info, hint, diff_add, diff_delete, diff_change
+
+terminal ~
+    List of the 16 ANSI colors. Entry n becomes `g:terminal_color_{n-1}`.
+
+Prefer role fields over hues in hooks: a role such as `background_popup`
+carries a meaning, a hue only a color.
+
+==============================================================================
+7. PLUGIN GROUPS                                               *manila-groups*
+
+Highlight groups are defined for the editor (|highlight-groups|), Vim syntax,
+and Treesitter. Groups for these plugins are defined whether or not the
+plugin is installed:
+
+    gitsigns.nvim         nvim-cmp (including CmpItemKind and its Icon links)
+    telescope.nvim        nvim-treesitter-context
+    nvim-dap              neotest
+    mason.nvim            kulala.nvim
+    vim-dadbod-ui
+
+Each group name is defined by exactly one module. To change a plugin group,
+use |manila-on_highlights()|. Use `:Inspect` or `:hi {group}` to find the name
+of the group under the cursor.
+
+==============================================================================
+8. EXTRAS                                                      *manila-extras*
+
+Matching themes for other tools are committed under `extras/` in the
+repository: delta, fzf, ghostty, git, rex, tmux, wezterm and zsh (eza,
+syntax highlighting and powerlevel10k). Copy or source the file for your
+tool, see the README for per-tool steps.
+
+The files are generated from the palette and must not be edited by hand.
+Extras always use the default options, so `setup()` hooks never change them.
+To regenerate, from the repository root: >sh
+    make extras
+<
+Equivalent to: >sh
+    nvim --headless -u NONE --cmd 'set rtp^=.' \
+      -c "lua require('manila.extra').build()" -c qa
+<
+To check that the committed files are current (exits with an error and lists
+the stale files if not): >sh
+    make extras-check
+<
+Contributors: after changing `lua/manila/colors.lua` run `make extras`, and
+commit the result with the change.
+
+==============================================================================
+9. HEALTH CHECK                                                *manila-health*
+
+>vim
+    :checkhealth manila
+<
+Reports problems with the setup: a Neovim older than 0.10, 'termguicolors'
+off, and whether manila is the active colorscheme.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
