@@ -13,6 +13,7 @@ local generators = {
 	'ghostty',
 	'wezterm',
 	'tmux',
+	'git',
 }
 
 ---Every generated file, as { [path relative to the repo root] = content }
