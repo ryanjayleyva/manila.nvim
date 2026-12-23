@@ -9,7 +9,9 @@ local util = require('manila.extra.util')
 
 local M = {}
 
-local generators = {}
+local generators = {
+	'ghostty',
+}
 
 ---Every generated file, as { [path relative to the repo root] = content }
 ---@return table<string, string>
