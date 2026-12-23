@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-22
+## [0.1.0] - 2026-12-23
 
 manila.nvim is rebuilt from the ground up as a single dark theme with a new
 soft black palette.
