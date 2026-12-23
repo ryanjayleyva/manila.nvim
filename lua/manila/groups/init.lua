@@ -9,6 +9,7 @@ local modules = {
 	'plugins.cmp',
 	'plugins.telescope',
 	'plugins.treesitter-context',
+	'plugins.dap',
 }
 
 ---@param colors manila.Colors
