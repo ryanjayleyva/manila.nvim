@@ -17,6 +17,7 @@ local generators = {
 	'delta',
 	'fzf',
 	'rex',
+	'zsh',
 }
 
 ---Every generated file, as { [path relative to the repo root] = content }
