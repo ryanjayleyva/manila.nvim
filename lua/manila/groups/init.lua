@@ -8,6 +8,7 @@ local modules = {
 	'plugins.gitsigns',
 	'plugins.cmp',
 	'plugins.telescope',
+	'plugins.treesitter-context',
 }
 
 ---@param colors manila.Colors
