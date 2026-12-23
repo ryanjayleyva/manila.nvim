@@ -6,6 +6,7 @@ local modules = {
 	'editor',
 	'syntax',
 	'plugins.gitsigns',
+	'plugins.cmp',
 }
 
 ---@param colors manila.Colors
