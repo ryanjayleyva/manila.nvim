@@ -1,5 +1,7 @@
 # manila.nvim
 
+![manila.nvim preview](assets/manila-nvim-preview.png)
+
 A dark Neovim colorscheme written in Lua: Soft Black, Urban Tropical, Humid
 Manila Nights. Warm cream text on a soft black background, with coral, amber,
 palm and sky accents.
