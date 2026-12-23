@@ -11,6 +11,7 @@ local modules = {
 	'plugins.treesitter-context',
 	'plugins.dap',
 	'plugins.neotest',
+	'plugins.mason',
 }
 
 ---@param colors manila.Colors
