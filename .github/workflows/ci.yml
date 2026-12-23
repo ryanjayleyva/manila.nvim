@@ -17,7 +17,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: latest
-          args: --check lua
+          args: --check lua tests
 
   luals:
     runs-on: ubuntu-latest
@@ -37,3 +37,17 @@ jobs:
           VIMRUNTIME="$(nvim --headless -u NONE -c 'echo $VIMRUNTIME' -c q 2>&1)"
           export VIMRUNTIME
           lua-language-server --check . --checklevel=Warning
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        neovim: [stable, nightly]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ matrix.neovim }}
+      - run: make test
